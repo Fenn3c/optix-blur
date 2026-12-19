@@ -264,3 +264,24 @@ $('#presets').addEventListener('keydown',e=>{
 });
 choose(index);
 split();
+
+// Each target uses a matched pair of frames rendered by the Windows plugin.
+(() => {
+  const lab = $('#focus-lab');
+  const photo = $('#labPhoto');
+  const positions = {
+    bike: ['Motorcycle · 2.40 m', 'The motorcycle in focus against soft shelves', 'Green focus highlight on the motorcycle'],
+    background: ['Shelves · 3.98 m', 'Sharp shelves behind the defocused motorcycle', 'Green focus highlight on the shelves']
+  };
+  function chooseFrame(button, group) {
+    lab.querySelectorAll(group).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const target=lab.querySelector('[data-target][aria-pressed="true"]').dataset.target;
+    const view=lab.querySelector('[data-lab-view][aria-pressed="true"]').dataset.labView;
+    photo.src='media/focus-lab/'+target+'-'+view+'.webp';
+    photo.alt=positions[target][view==='plane'?2:1];
+    $('#labReading').textContent=positions[target][0];
+  }
+  for (const group of ['[data-target]','[data-lab-view]']) {
+    lab.querySelectorAll(group).forEach(b=>b.addEventListener('click',()=>chooseFrame(b,group)));
+  }
+})();

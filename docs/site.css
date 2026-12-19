@@ -252,3 +252,34 @@ video{display:block;background:black;width:100%;max-height:calc(94dvh - 130px)}
   .rays{padding-bottom:32px}
 }
 @media(max-width:380px){header nav{font-size:12px;letter-spacing:-.025em;gap:5px}.legend{gap:5px;font-size:10px}.bench figcaption{font-size:10px}}
+.focuslab{padding:clamp(48px,5vw,86px) 0;border-top:1px solid var(--rule)}
+.labgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,70px);align-items:center}
+.focuslab figure{margin:0;min-width:0}
+.labframe{position:relative;overflow:hidden;border-radius:8px;background:var(--panel)}
+.labframe img{display:block;width:100%;height:auto}
+.labframe button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.labframe [data-target=background]{left:80%;top:25%}
+.labframe button:before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #0009,0 1px 8px #0009,inset 0 0 0 1px #0009;background:#0004}
+.labframe button[aria-pressed=true]:before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 1px #0009,0 1px 8px #0009,inset 0 0 0 6px #17100de6}
+.labframe button:hover:before{outline:2px solid white;outline-offset:3px}
+.labinfo strong{color:var(--paper);font-weight:500}
+.labinfo p,.labnote{margin-top:16px;font-size:clamp(15px,1.15vw,18px)}
+.labinfo h3{margin-top:clamp(24px,2.4vw,38px)}
+.labinfo .links{margin-left:0}
+.labinfo .toggle{width:fit-content;background:var(--panel)}
+.labnote a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:975px){
+  header nav a[href="#controls"]{display:none}
+  .labgrid{grid-template-columns:1.25fr 1fr;align-items:start}
+  .focuslab .intro{flex-direction:column;align-items:flex-start;gap:18px}
+}
+@media(max-width:800px){
+  .labgrid{grid-template-columns:1fr;gap:18px}
+  .labinfo .toggle{width:100%}.labinfo .toggle button{flex:1}
+}
+@media(max-width:460px){
+  header nav a[href="#scenes"]{display:none}
+  .focuslab .readout{display:flex;font-size:11px;gap:4px}
+  .focuslab .play{font-size:14px;padding:13px 15px;gap:9px}
+  .focuslab .play span{font-size:12px;padding-left:9px}
+}

@@ -1,6 +1,7 @@
 * text=auto
 *.webp binary
 *.mp4 binary
+*.zip binary
 *.inc text eol=lf
 *.cpp text eol=lf
 *.h text eol=lf

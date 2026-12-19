@@ -26,7 +26,7 @@
 <header class="wrap">
   <a class="brand" href="#top" aria-label="Optix Blur home"><img src="iris.svg" alt="" width="38" height="38"><strong>Optix Blur</strong><small>1.3</small></a>
   <nav aria-label="Page sections">
-    <a href="#scenes">Focus pulls</a><a href="#presets">Presets</a><a href="#rays">Ray paths</a><a href="#controls">Controls</a>
+    <a href="#scenes">Focus pulls</a><a href="#focus-lab">Focus Lab</a><a href="#presets">Presets</a><a href="#rays">Ray paths</a><a href="#controls">Controls</a>
     <a class="installlink" href="#install">Install</a>
     <a class="repo" href="https://github.com/Fenn3c/optix-blur">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </nav>
@@ -55,6 +55,36 @@
     <button data-shot="vintage" aria-pressed="false"><img src="media/vintage.webp" alt=""><span>Computer lab</span></button>
   </div>
   <noscript><p>Watch the focus pulls for <a href="media/motorcycle.mp4">Motorcycle</a>, <a href="media/flowers.mp4">Flowers</a> and <a href="media/vintage.mp4">Computer lab</a>.</p></noscript>
+</section>
+<section class="wrap focuslab" id="focus-lab" aria-labelledby="labTitle">
+  <div class="intro">
+    <div><h2 id="labTitle">Focus Lab</h2>
+    <p>Click a subject in the DaVinci Resolve Color viewer to focus at its depth.</p></div>
+    <a class="play primary" href="downloads/OptixFocusLab-1.0-Win64.zip" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download Focus Lab<span>Preview 1.0</span>
+    </a>
+  </div>
+  <div class="labgrid">
+    <figure>
+      <div class="labframe">
+        <img id="labPhoto" src="media/focus-lab/bike-beauty.webp" loading="lazy" width="1482" height="1000" alt="The motorcycle in focus against soft shelves">
+        <button data-target="bike" aria-label="Focus on motorcycle" aria-pressed="true" aria-controls="labPhoto"></button>
+        <button data-target="background" aria-label="Focus on shelves" aria-pressed="false" aria-controls="labPhoto"></button>
+      </div>
+      <figcaption class="readout"><span>Choose either target</span><output id="labReading">Motorcycle · 2.40 m</output></figcaption>
+    </figure>
+    <div class="labinfo">
+      <div class="toggle" role="group" aria-label="Focus Lab preview">
+        <button data-lab-view="beauty" aria-controls="labPhoto" aria-pressed="true">Result</button>
+        <button data-lab-view="plane" aria-controls="labPhoto" aria-pressed="false">Focus Plane</button>
+      </div>
+      <p>Switch between two renders from the Petzval 101 mm lens. Focus Plane shows the sharp area in green.</p>
+      <h3>Try it in Color</h3>
+      <p>Install the separate Windows x64 preview alongside Optix Blur 1.3. Connect an aligned depth map to the second green input.</p>
+      <p>Enable <strong>Pick Focus</strong> and click in the viewer with <strong>Open FX Overlay</strong> active. Choose <strong>Lock Focus</strong> to hold the distance. Turn off <strong>Focus Plane</strong> before export.</p>
+      <div class="links"><a href="https://github.com/Fenn3c/optix-blur/tree/main/focus-lab">Color setup and source ↗</a><a href="downloads/OptixFocusLab-1.0-Win64.zip.sha256" download>SHA-256 checksum</a></div>
+    </div>
+  </div>
 </section>
 <section class="band" id="presets" aria-labelledby="presetHeading">
  <div class="wrap">
@@ -184,6 +214,7 @@
     </div>
   </div>
   <p class="firstshot"><strong>First test</strong> Select <b>10 Classic 2x</b> under Presets → Look. With Flat depth and Relative units, move Focus from 0 to 2 on a shot with small lights. With a metric depth map, choose Meters and animate Focus Distance instead.</p>
+  <p class="labnote">For click-to-focus on the Resolve Color page, download the separate <a href="#focus-lab">Focus Lab preview</a>.</p>
  </div>
 </section>
 </main>

@@ -19,6 +19,18 @@ py -3.11 -m venv build\venv
 
 NVRTC generates PTX for compute capability 7.5. The build embeds it in the module, then compiles the CPU renderer and OpenFX entry points. The resulting bundle is `dist\OptixBlur.ofx.bundle`. GPU rendering requires a compatible NVIDIA driver. On frames provided in host memory, the plugin can fall back to CPU processing.
 
+## Focus Lab
+
+Use the same toolchain and the OpenFX headers bundled with Resolve Studio 20, including `ofxInteract.h` and `ofxDrawSuite.h`. Run these commands from the repository root.
+
+```powershell
+.\build\venv\Scripts\python.exe build.py --focus-lab
+.\build\venv\Scripts\python.exe focus-lab\tests\focus.py
+.\build\venv\Scripts\python.exe tools\package_focus_lab.py
+```
+
+The separate build uses `focus-lab/src` first and shares unchanged optical code from `src`. It keeps its PTX in `build/focus-lab`. The tests require an NVIDIA GPU and compare manual focus against sampled depth on CPU and CUDA. The packaging step writes the Windows ZIP and its checksum to `docs/downloads`. For installation, copy `dist\OptixFocusLab.ofx.bundle` as described in the [Focus Lab guide](focus-lab).
+
 ## Install
 
 Close the hosts and copy the entire bundle to `C:\Program Files\Common Files\OFX\Plugins`. Alternatively, run `.\Install.ps1` from an elevated PowerShell prompt after building. The installer backs up the previous module under `%LOCALAPPDATA%\OptixBlur\Backup`.

@@ -3,16 +3,23 @@ from pathlib import Path
 import ctypes as C, subprocess as sp, os, re, sys, shutil
 root = Path(__file__).resolve().parent
 os.chdir(root)
-build = root / 'build'
-build.mkdir(exist_ok=True)
+lab = '--focus-lab' in sys.argv
+build = root / 'build' / ('focus-lab' if lab else '')
+build.mkdir(parents=True,exist_ok=True)
 nv = Path(sys.prefix) / 'Lib/site-packages/nvidia'
 cuda = nv / 'cuda_runtime/include'
 ofx = Path(os.getenv('OFX_HEADERS',r'C:\ProgramData\Blackmagic Design\DaVinci Resolve\Support\Developer\OpenFX\OpenFX-1.4\include'))
-compiler = str(build / 'mingw64/bin/g++.exe') if (build/'mingw64/bin/g++.exe').exists() else 'g++'
-target = root / 'dist/OptixBlur.ofx.bundle/Contents/Win64/OptixBlur.ofx'
+toolchain = root / 'build/mingw64/bin/g++.exe'
+compiler = str(toolchain) if toolchain.exists() else 'g++'
+module = 'OptixFocusLab' if lab else 'OptixBlur'
+src = root / ('focus-lab/src' if lab else 'src')
+target = root / 'dist' / (module+'.ofx.bundle') / 'Contents/Win64' / (module+'.ofx')
 target.parent.mkdir(parents=True,exist_ok=True)
 def source(name):
-    s=(root/'src'/name).read_text(encoding="utf-8-sig")
+    path = src / name
+    if not path.exists():
+        path = root / 'src' / name
+    s=path.read_text(encoding="utf-8-sig")
     return re.sub(r'#include "([^"]+)"',lambda m:source(m[1]),s)
 def compile_gpu():
     lib=nv/'cuda_nvrtc/bin'
@@ -39,5 +46,6 @@ def compile_gpu():
         print('PTX',len(data))
 if '--host' not in sys.argv:compile_gpu()
 if '--gpu' in sys.argv:sys.exit()
-sp.run([compiler,'-std=c++17','-O3','-Wall','-Wno-cast-function-type','-Wextra','-Wno-unused-parameter','-static','-shared','-s','-DNOMINMAX','-DWIN32','-Ibuild','-I'+str(ofx),'-I'+str(cuda),'src/host.cpp','-o',str(target)],check=True)
+extra = ['-lopengl32'] if lab else []
+sp.run([compiler,'-std=c++17','-O3','-Wall','-Wno-cast-function-type','-Wextra','-Wno-unused-parameter','-static','-shared','-s','-DNOMINMAX','-DWIN32','-I'+str(build),'-Isrc','-I'+str(ofx),'-I'+str(cuda),str(src/'host.cpp'),*extra,'-o',str(target)],check=True)
 print(target, target.stat().st_size)

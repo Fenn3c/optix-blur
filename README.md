@@ -6,6 +6,17 @@ Depth of field, bokeh and lens reflections for DaVinci Resolve Studio and Nuke. 
 
 [![Night traffic with 2× oval bokeh and blue streaks](docs/media/looks/13.webp)](https://fenn3c.github.io/optix-blur/media/night.mp4)
 
+## Focus Lab for DaVinci Resolve Color
+
+Click a subject in the viewer to focus at its depth. **Focus Plane** highlights the sharp area in green. **Lock Focus** holds the sampled distance for manual focus pulls. An aligned depth map is required.
+
+This separate preview build installs alongside Optix Blur 1.3. [Try the interactive example](https://fenn3c.github.io/optix-blur/#focus-lab) · [Download Focus Lab for Windows](https://fenn3c.github.io/optix-blur/downloads/OptixFocusLab-1.0-Win64.zip) · [Setup and source](focus-lab)
+
+| Focus on the motorcycle · 2.40 m | Focus on the shelves · 3.98 m |
+| --- | --- |
+| ![Focus Plane highlighting the motorcycle](docs/media/focus-lab/bike-plane.webp) | ![Focus Plane highlighting the shelves](docs/media/focus-lab/background-plane.webp) |
+| ![Sharp motorcycle with soft shelves](docs/media/focus-lab/bike-beauty.webp) | ![Sharp shelves behind the defocused motorcycle](docs/media/focus-lab/background-beauty.webp) |
+
 ## Focus pulls
 
 Animate focus in meters using a depth map, use relative depth from an image channel, or apply a single focus offset. Depth Slicing separates foreground coverage from background detail. Background Fill estimates what lies behind an object as its edges soften. Three additional layers can carry their own depth maps.
