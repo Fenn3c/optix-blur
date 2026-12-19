@@ -1,0 +1,12 @@
+* text=auto
+*.webp binary
+*.mp4 binary
+*.inc text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.cu text eol=lf
+*.def text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf

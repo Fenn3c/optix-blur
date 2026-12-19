@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101112">
+  <meta name="description" content="Compare depth of field, bokeh and anamorphic streaks in Optix Blur for DaVinci Resolve and Nuke. Watch four focus pulls and preview 36 lens presets.">
+  <meta property="og:title" content="Optix Blur • Depth of field for DaVinci Resolve and Nuke">
+  <meta property="og:description" content="Compare four focus pulls and 36 bokeh presets.">
+  <meta property="og:image" content="https://fenn3c.github.io/optix-blur/media/looks/13.webp">
+  <title>Optix Blur — Depth of field for DaVinci Resolve and Nuke</title>
+  <link rel="icon" href="iris.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+  <script defer src="models.js"></script>
+  <script defer src="trace.js"></script>
+  <script defer src="section.js"></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.2 1.2 0 0 1 1.8-1L22 11a1.1 1.1 0 0 1 0 2L7.8 21A1.2 1.2 0 0 1 6 20z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="Optix Blur home"><img src="iris.svg" alt="" width="38" height="38"><strong>Optix Blur</strong><small>1.3</small></a>
+  <nav aria-label="Page sections">
+    <a href="#scenes">Focus pulls</a><a href="#presets">Presets</a><a href="#rays">Ray paths</a><a href="#controls">Controls</a>
+    <a class="installlink" href="#install">Install</a>
+    <a class="repo" href="https://github.com/Fenn3c/optix-blur">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </nav>
+</header>
+<main>
+<section class="wrap compare" id="scenes" aria-labelledby="mainTitle">
+  <div class="intro">
+    <div><h1 id="mainTitle">Depth of field</h1>
+    <p>Shape bokeh and pull focus from a depth map in DaVinci Resolve and Nuke.</p></div>
+    <a class="play primary" id="watch" href="media/night.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Play focus pull<span>0:05</span></a>
+  </div>
+  <div class="stage" id="stage">
+    <div id="frame" style="--split:44%">
+      <img class="after" id="render" src="media/looks/13.webp" alt="Night traffic behind a red raincoat, rendered with oval bokeh and blue streaks" fetchpriority="high">
+      <img class="before" id="source" src="media/night-source.webp" alt="The same night view with the city in focus" fetchpriority="high">
+      <input type="range" id="compare" aria-label="Reveal original on the left" min="0" max="100" value="44">
+      <div class="divider" aria-hidden="true"><i><svg><use href="#prev"/></svg><svg><use href="#next"/></svg></i></div>
+      <span class="tag start">Original</span><span class="tag end">Optix Blur</span>
+    </div>
+  </div>
+  <div class="readout"><span id="lens">Double-Gauss 50 mm · Midnight Blue 2×</span><span id="range">1.65 m → 40 m</span></div>
+  <div class="shots" role="group" aria-label="Focus pull scenes">
+    <button data-shot="night" aria-pressed="true"><img src="media/looks/13.webp" alt=""><span>Night traffic</span></button>
+    <button data-shot="motorcycle" aria-pressed="false"><img src="media/motorcycle.webp" alt=""><span>Motorcycle</span></button>
+    <button data-shot="flowers" aria-pressed="false"><img src="media/flowers.webp" alt=""><span>Flowers</span></button>
+    <button data-shot="vintage" aria-pressed="false"><img src="media/vintage.webp" alt=""><span>Computer lab</span></button>
+  </div>
+  <noscript><p>Watch the focus pulls for <a href="media/motorcycle.mp4">Motorcycle</a>, <a href="media/flowers.mp4">Flowers</a> and <a href="media/vintage.mp4">Computer lab</a>.</p></noscript>
+</section>
+<section class="band" id="presets" aria-labelledby="presetHeading">
+ <div class="wrap">
+  <div class="intro">
+    <div><h2 id="presetHeading">Bokeh presets</h2>
+    <p>Switch between 36 looks while keeping focus and depth settings in place.</p></div>
+    <a class="play" href="media/presets.mp4" id="reel"><svg aria-hidden="true"><use href="#play"/></svg>Watch all 36<span>0:54</span></a>
+  </div>
+  <div class="families" role="group" aria-label="Preset family">
+    <button>Prime</button><button>Scope</button><button aria-pressed="true">Neon</button><button>Vintage</button><button>Prism</button><button>Iris</button>
+  </div>
+  <div class="library">
+    <div class="left">
+      <div class="preview"><img loading="lazy" src="media/looks/13.webp" id="still" alt="Midnight Blue applied to the city lights">
+        <img loading="lazy" src="media/lights/13.webp" id="points" alt="Midnight Blue on isolated light sources" hidden></div>
+      <div class="strip">
+        <div class="toggle" role="group" aria-label="Preset preview"><button id="city" aria-pressed="true">Night scene</button><button id="test" aria-pressed="false">Point lights</button></div>
+        <div class="step"><span id="position">13 / 36</span><button aria-label="Previous preset" id="back"><svg><use href="#prev"/></svg></button><button aria-label="Next preset" id="forward"><svg><use href="#next"/></svg></button></div>
+      </div>
+    </div>
+    <div class="choices" id="choices" role="group" aria-label="Preset"></div>
+  </div>
+  <div class="lookdata" aria-live="polite">
+    <h3 id="lookTitle">Midnight Blue</h3><p id="lookDescription">Vertical 2× ovals with blue horizontal streaks across the brightest lights.</p>
+  </div>
+ </div>
+</section>
+<section class="wrap rays" id="rays" aria-labelledby="raysTitle">
+  <div class="intro">
+    <div><h2 id="raysTitle">Inside the lens</h2>
+    <p>Follow light through each glass surface. Change the field angle to see where the rays meet the sensor.</p></div>
+    <button id="sweep" class="play" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg><span>Animate angle</span></button>
+  </div>
+  <div class="bench">
+    <figure>
+      <div class="legend"><span>On axis</span><span>Off axis</span><span>Stopped by iris</span></div>
+      <canvas id="opticalSection" role="img" aria-label="Ray paths through the selected lens from the front element on the left to the sensor on the right"></canvas>
+      <figcaption><span id="glassCount"></span><span>Ray spread <output id="diameter"></output></span></figcaption>
+    </figure>
+    <div class="adjust">
+      <label for="design">Lens model</label>
+      <select id="design"></select>
+      <label for="incidence">Field angle <output id="angleOut" for="incidence"></output></label>
+      <input id="incidence" type="range" min="-21.1" max="21.1" value="10" step=".1">
+      <label for="opening">Iris opening <output id="irisOut" for="opening"></output></label>
+      <input id="opening" type="range" min="10" max="100" step="1" value="75">
+      <label for="filmPlane">Sensor offset <output id="filmOut" for="filmPlane"></output></label>
+      <input id="filmPlane" type="range" min="-3" max="3" step=".05" value="0">
+      <button id="resetSection">Reset controls</button>
+    </div>
+  </div>
+  <p class="hint">The diagram traces parallel rays through a two-dimensional slice of the selected lens. Ray spread measures the distance between the outermost hits of the angled beam at the sensor.</p>
+</section>
+<section class="wrap controls" id="controls" aria-labelledby="controlsTitle">
+  <div class="controlintro">
+    <h2 id="controlsTitle">Lens controls</h2>
+    <p>OpenFX for Windows x64<br>DaVinci Resolve Studio and Nuke</p>
+  </div>
+  <div class="features">
+    <details open><summary>Focus and foreground edges</summary>
+      <p>Use a separate depth map, a channel of the source image or a single focus plane. Animate focus in meters or work with relative depth. Depth Slicing separates foreground coverage from background detail. Adjust Occlusion Softness to soften edges as an object falls out of focus.</p>
+      <p>Background Fill estimates detail behind the foreground. For objects that cover each other, connect up to three additional image layers with their own depth maps.</p>
+    </details>
+    <details><summary>Lens models and aperture</summary>
+      <p>Choose from six lens models, from a 10 mm fisheye to a 250 mm telephoto. Set sensor format, iris opening and bokeh size. Adjust blade count, rotation, roundness and edge softness, or use a custom aperture image.</p>
+      <p>Shape the bright rim of a defocused light, add radial swirl or change how the pupil clips near the frame edges. Set coma, astigmatism, chromatic aberration and field curvature separately.</p>
+    </details>
+    <details><summary>Anamorphic bokeh and streaks</summary>
+      <p>On desqueezed footage, adjust Squeeze from 0.3× to 3×. Rotate the optical axis, vary compression near the edges and change magnification along one axis as focus moves.</p>
+      <p>Control the threshold, gain, length and tint of light streaks. Use the source color to keep warm and cool highlights distinct.</p>
+    </details>
+    <details><summary>Highlights and reflections</summary>
+      <p>Set the brightness threshold and gain before the blur. Highlight Isolation concentrates the boost on small lights outside the focus plane. Use the lens coating and reflection controls to shape internal ghosts.</p>
+      <p>Preview the focus map, pupil transmission, ghost reflections or highlights in isolation.</p>
+    </details>
+    <details><summary>Preset adjustments</summary>
+      <p>Use Size Trim and Light Trim to adjust a preset. Copy Look to Controls transfers the result to the individual lens controls for further editing. The focus animation, depth map, sensor format and quality stay in place.</p>
+    </details>
+    <details><summary>Rendering and color</summary>
+      <p>Choose Polynomial for a faster approximation, Sequential Atlas for a denser lens simulation, or Direct Reference for per-pixel ray tracing. Quality ranges from 16 to 1,792 aperture samples per pixel. Render on NVIDIA CUDA or CPU.</p>
+      <p>Optix Blur processes light in linear space. Input Encoding supports linear images, sRGB, DaVinci Intermediate, LogC3, S-Log3, Blackmagic Film Gen 5 and Cineon.</p>
+    </details>
+  </div>
+</section>
+<section id="install" class="band" aria-labelledby="installTitle">
+ <div class="wrap">
+  <div class="intro">
+    <div><h2 id="installTitle">Install Optix Blur</h2>
+    <p>One OpenFX bundle works in DaVinci Resolve Studio and Nuke on Windows x64.</p></div>
+    <a class="play primary" id="download" href="downloads/OptixBlur-1.3-Win64.zip" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download for Windows<span>1.3</span>
+    </a>
+  </div>
+  <div class="setup">
+    <div>
+      <h3>Install once</h3>
+      <ol>
+        <li>Close both applications and extract the ZIP. If you have an older version, move its bundle outside the Plugins folder first.</li>
+        <li>Copy the <strong>OptixBlur.ofx.bundle</strong> folder into the system OpenFX folder. Keep the bundle intact.
+          <div class="path"><code id="pluginPath">C:\Program Files\Common Files\OFX\Plugins</code><button id="copyPath" aria-label="Copy OpenFX folder path">Copy</button></div>
+        </li>
+        <li>Restart your host to scan the folder. Both applications use the same installation.</li>
+      </ol>
+      <p class="links"><a href="downloads/OptixBlur-1.3-Win64.zip.sha256" download>SHA-256 checksum</a><a href="https://github.com/Fenn3c/optix-blur/blob/main/BUILD.md">Build from source ↗</a></p>
+    </div>
+    <div>
+      <div class="toggle apps" role="group" aria-label="Choose your host">
+        <button aria-pressed="true" aria-controls="resolveSteps">DaVinci Resolve</button>
+        <button aria-pressed="false" aria-controls="nukeSteps">Nuke</button>
+      </div>
+      <div id="resolveSteps">
+        <h3>DaVinci Resolve Studio</h3>
+        <ol>
+          <li>Open a clip in <strong>Fusion</strong>. Press <kbd>Shift</kbd> + <kbd>Space</kbd>, search for <strong>Optix Blur</strong> and click <strong>Add</strong>.</li>
+          <li>Connect MediaIn1 to <strong>Source</strong> and route the result to MediaOut1.</li>
+          <li>For depth, connect an aligned map to <strong>Depth</strong>. Set <strong>Depth Source</strong> to <strong>Depth Input</strong> and select the map channel.</li>
+        </ol>
+      </div>
+      <div id="nukeSteps">
+        <h3>Nuke</h3>
+        <ol>
+          <li>In the Node Graph, press <kbd>Tab</kbd> and select <strong>Optix Blur</strong>.</li>
+          <li>Connect the image to the first input, <strong>Source</strong>. Select the node and press <kbd>1</kbd> to view the result.</li>
+          <li>For depth, use Shuffle to copy <strong>depth.Z</strong> into red and connect it to the second input. Set <strong>Depth Source</strong> to <strong>Depth Input</strong> and <strong>Map Channel</strong> to <strong>Red</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <p class="firstshot"><strong>First test</strong> Select <b>10 Classic 2x</b> under Presets → Look. With Flat depth and Relative units, move Focus from 0 to 2 on a shot with small lights. With a metric depth map, choose Meters and animate Focus Distance instead.</p>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+  <small>Motorcycle, flowers and computer lab · <a href="https://vision.middlebury.edu/stereo/data/scenes2014/">Middlebury Stereo Datasets 2014</a> · Scharstein et al., GCPR 2014</small>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="player" aria-labelledby="movieTitle">
+  <div class="playerbar"><h3 id="movieTitle">Focus pull</h3><button aria-label="Close video" id="dismiss"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+  <video id="film" controls muted playsinline preload="none"></video>
+  <div class="playerfoot"><span id="movieNote"></span><a id="openVideo" href="media/night.mp4">Open MP4 <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</dialog>
+</body></html>

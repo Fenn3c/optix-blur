@@ -1,0 +1,96 @@
+set cut_paste_input [stack 0]
+version 17.1 v2
+push $cut_paste_input
+OFXorg.optixblur.RayLens_v1 {
+ Presets 1
+ look Manual
+ sizeTrim 1
+ lightTrim 0
+ "Lens and focus" 1
+ encoding Linear
+ lens "Double-Gauss 50 mm"
+ format "Full Frame"
+ sensor 36
+ iris 1
+ focus 1
+ scale 1.379999995
+ film 0
+ field 0.48
+ coverage 0.7799999714
+ vig 0.1599999964
+ boost 6.150000095
+ threshold 0.7799999714
+ isolate 1
+ mix 1
+ Rendering 1
+ quality "Medium 128"
+ engine Polynomial
+ smooth 1
+ view Beauty
+ Depth 0
+ depth Flat
+ channel Red
+ units Relative
+ distance 3
+ subject 6
+ gain 1
+ bias 0
+ limit 6
+ slicing true
+ cut 0.5
+ fill 48
+ transition 1
+ "Lens character" 0
+ glass 0.4900000095
+ impression 0
+ power 2
+ coma 0
+ astig 0
+ curve 0
+ swirl 0
+ ripple 0
+ rings 6
+ lobes 0
+ lobeCount 3
+ lobeAngle 0
+ ca 0.01799999923
+ gm 0.1299999952
+ breath 0
+ Anamorphic 0
+ squeeze 1
+ axis 0
+ edgeSqueeze 0
+ scopeBreath 0
+ streak 0
+ streakLength 0.1800000072
+ streakGate 0.8500000238
+ streakColor Cobalt
+ "Iris and front filter" 0
+ cutout Annulus
+ obstruction 0.6200000048
+ blades 0
+ angle 0
+ roundness 0
+ soft 0.01999999955
+ mapAngle 0
+ opening 1
+ hood Open
+ hoodSize 1
+ hoodShift 0
+ "Layer inputs" 0
+ zA 0.6
+ zB 0.3
+ zC -0.6
+ glitter false
+ glitterAmount 1
+ distort false
+ warp 12
+ "Internal reflections" 0
+ flare 0
+ flareThreshold 2
+ coating 0.5
+ lights 3
+ name Optix_26_Prism_Jade_Halo
+ label "26  Prism - Jade Halo"
+ selected true
+}
